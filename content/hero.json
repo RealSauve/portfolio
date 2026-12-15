@@ -1,0 +1,133 @@
+{
+  "name": "Owoidoho Ukoh",
+  "monogram": "OU",
+  "menuRole": "Product Manager",
+  "headlineLine1": "I'm Owoidoho.",
+  "headlineLine2": "I turn ideas into products.",
+  "subtitle": "Product Manager with a designer's eye and a builder's mindset.",
+  "photo": "/assets/photo/me.jpg",
+  "location": {
+    "mode": "visitor",
+    "geoLookup": "https://ipwho.is/",
+    "fallback": "browser-timezone",
+    "defaultCountry": "Nigeria",
+    "defaultTimeZone": "Africa/Lagos",
+    "defaultLatitude": 6.5244,
+    "defaultLongitude": 3.3792,
+    "labelStyle": "country"
+  },
+  "weather": {
+    "provider": "open-meteo",
+    "days": 7,
+    "units": "auto"
+  },
+  "music": {
+    "fallbackSrc": "/assets/music/track.mp3",
+    "coverColor": "#F15941",
+    "tracks": [
+      {
+        "title": "Driving at night",
+        "artist": "Joackkenny",
+        "src": "/assets/music/driving-at-night.mp3",
+        "cover": "/assets/music/covers/driving-at-night.jpg",
+        "sourceUrl": "https://pixabay.com/music/synthwave-driving-at-night-650951/"
+      },
+      {
+        "title": "Jazz Groove",
+        "artist": "StudioKolomna",
+        "src": "/assets/music/jazz-groove.mp3",
+        "cover": "/assets/music/covers/jazz-groove.jpg",
+        "sourceUrl": "https://pixabay.com/music/smooth-jazz-jazz-groove-632662/"
+      },
+      {
+        "title": "Jazz - Jazz Music",
+        "artist": "lNPLUSMUSIC",
+        "src": "/assets/music/jazz-music.mp3",
+        "cover": "/assets/music/covers/jazz-music.webp",
+        "sourceUrl": "https://pixabay.com/music/traditional-jazz-jazz-jazz-music-649034/"
+      }
+    ]
+  },
+  "appCluster": [
+    {
+      "name": "Notion",
+      "icon": "/assets/app-icons/tiles/notion.png",
+      "href": "https://www.notion.so"
+    },
+    {
+      "name": "VS Code",
+      "icon": "/assets/app-icons/tiles/vs-code.png",
+      "href": "https://code.visualstudio.com"
+    },
+    {
+      "name": "opencode",
+      "icon": "/assets/app-icons/tiles/opencode.png",
+      "href": "https://opencode.ai"
+    },
+    {
+      "name": "Figma",
+      "icon": "/assets/app-icons/tiles/figma.png",
+      "href": "https://www.figma.com"
+    },
+    {
+      "name": "Claude",
+      "icon": "/assets/app-icons/tiles/claude.png",
+      "href": "https://claude.ai"
+    },
+    {
+      "name": "GitHub",
+      "icon": "/assets/app-icons/tiles/github.png",
+      "href": "https://github.com"
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "/assets/app-icons/tiles/linkedin.png",
+      "href": "https://www.linkedin.com"
+    },
+    {
+      "name": "Gmail",
+      "icon": "/assets/app-icons/tiles/gmail.png",
+      "href": "https://mail.google.com"
+    },
+    {
+      "name": "Google Calendar",
+      "icon": "/assets/app-icons/tiles/google-calendar.png",
+      "href": "https://calendar.google.com"
+    },
+    {
+      "name": "Google Analytics",
+      "icon": "/assets/app-icons/tiles/google-analytics.png",
+      "href": "https://analytics.google.com"
+    }
+  ],
+  "dock": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Projects",
+      "href": "/#case-studies"
+    },
+    {
+      "label": "About",
+      "href": "/#about"
+    },
+    {
+      "label": "Resume",
+      "href": "https://drive.google.com/file/d/1dzrZSXj_RyCCIc1nVlaOh8e3xjBQypuW/view?usp=sharing"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "booking": {
+    "url": "https://calendly.com/owoidohoukoh1/30min",
+    "title": "Book a call with Owoidoho",
+    "closeLabel": "Close",
+    "openLabel": "Book a call",
+    "loading": "Loading available times…",
+    "tapHint": "Tap to book a call →"
+  }
+}

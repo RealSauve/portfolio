@@ -1,0 +1,25 @@
+{
+  "_readme": "Footer copy. Fill in 'email' (just the address) and 'linkedin' (your full profile URL). Until they are filled in, those two items show as plain text, not links.",
+  "monogram": "OU",
+  "menuTitle": "Menu",
+  "menu": [
+    {
+      "label": "Home page",
+      "href": "#home"
+    },
+    {
+      "label": "Works",
+      "href": "#case-studies"
+    },
+    {
+      "label": "About me",
+      "href": "#about"
+    }
+  ],
+  "contactTitle": "Contact",
+  "email": "owoidohoukoh1@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/owoidoho-ukoh-6691a1220",
+  "credit": "Designed and built by Owoidoho",
+  "wordmark": "owoidoho",
+  "resume": "https://drive.google.com/file/d/1dzrZSXj_RyCCIc1nVlaOh8e3xjBQypuW/view?usp=sharing"
+}

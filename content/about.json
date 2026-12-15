@@ -1,0 +1,43 @@
+{
+  "_readme": "Copy for the 'Ask me anything' section (id 'about'). Answers come from api/ask.ts, which reads the content/ folder. To teach it things the site doesn't say yet (background, how you work, what you're looking for), write them in content/about.md in your own words.",
+  "id": "about",
+  "heading": "Ask me anything...",
+  "placeholder": "Ask about my work or experience...",
+  "disclaimer": "Answers are written by AI from what is on this site.",
+  "suggestionsLabel": "Try asking",
+  "suggestions": [
+    "What has Owoidoho built?",
+    "Tell me about HESED V2",
+    "Which tools does Owoidoho use?",
+    "How does Owoidoho run a project from idea to launch?"
+  ],
+  "you": "You",
+  "assistant": "AI",
+  "errorFallback": "Something went wrong while answering. Please try again.",
+  "aboutMe": {
+    "_readme": "The 'About me' block under the chat. 'headline' is optional: a short bold line between the label and the paragraphs, like the reference. Photos: left column top, middle (tall), right column bottom. 'position' is the CSS object-position used to crop each photo.",
+    "label": "About me",
+    "headline": "",
+    "paragraphs": [
+      "I'm Owoidoho (pronounced O-wo-i-do-ho), a product manager with a background in communication and UI/UX design. I've learned to take ideas from concept to execution by owning, designing, building, and testing them quickly.",
+      "Outside of work, I enjoy experimenting with AI tools like Claude, mostly alongside Antigravity and OpenCode, to create small productivity experiments. Away from the screen, you'll find me cooking, watching movies, or catching a game."
+    ],
+    "photos": [
+      {
+        "src": "/assets/about/workshop.jpg",
+        "alt": "Owoidoho reading from a tablet beside a flip chart during a workshop",
+        "position": "50% 38%"
+      },
+      {
+        "src": "/assets/about/event.jpg",
+        "alt": "Owoidoho smiling in a black shirt on a checkered floor at an event",
+        "position": "50% 30%"
+      },
+      {
+        "src": "/assets/about/lift.jpg",
+        "alt": "Owoidoho taking a mirror selfie in a lift, holding a laptop",
+        "position": "50% 26%"
+      }
+    ]
+  }
+}

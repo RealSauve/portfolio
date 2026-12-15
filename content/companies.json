@@ -1,0 +1,39 @@
+{
+  "title": "Led impactful initiatives at",
+  "companies": [
+    {
+      "name": "HESED EduSuite",
+      "logo": "/assets/companies/trimmed/hesed-edusuite.png",
+      "logoHeight": 30
+    },
+    {
+      "name": "BizPilot",
+      "logo": "/assets/companies/trimmed/bizpilot.png",
+      "logoHeight": 24
+    },
+    {
+      "name": "Invota",
+      "logo": "/assets/companies/trimmed/invota.png",
+      "logoHeight": 38,
+      "wordmark": true
+    },
+    {
+      "name": "HNG",
+      "logo": "/assets/companies/trimmed/hng.png",
+      "logoHeight": 40,
+      "wordmark": true
+    },
+    {
+      "name": "TechByTano",
+      "logo": "/assets/companies/trimmed/techbytano.png",
+      "logoHeight": 26
+    },
+    {
+      "name": "Best Teck",
+      "logo": "/assets/companies/trimmed/best-teck.png",
+      "logoHeight": 31,
+      "wordmark": true
+    }
+  ],
+  "_readme": "Logos scroll in one continuous row. Logo files are white on transparent, trimmed tight (public/assets/companies/trimmed/); the row darkens them. 'logoHeight' (px) is set so every logo has the same visual weight: wide logos are shorter, tall or light ones taller. 'wordmark': the logo already spells the name, so the name is not shown beside it. Optional 'href' makes a logo a link."
+}

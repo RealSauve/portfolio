@@ -1,0 +1,7 @@
+[
+  { "label": "TripMate AI Agent", "slug": "tripmate-ai-agent", "summary": "WhatsApp-based AI travel assistant" },
+  { "label": "PM Talks", "slug": "pm-talks", "summary": "Podcast website for product managers" },
+  { "label": "Tickets Mgmt", "slug": "tickets-mgmt", "summary": "Customer complaint and ticket management system" },
+  { "label": "HESED V2", "slug": "hesed-v2", "summary": "School management software, version 2" },
+  { "label": "My Portfolio", "slug": "my-portfolio", "summary": "This portfolio, designed and built with OpenCode and Claude", "hidden": true }
+]

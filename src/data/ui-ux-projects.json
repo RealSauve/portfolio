@@ -1,0 +1,77 @@
+{
+  "_readme": "Data for the 'Selected UI/UX projects' section. Each project is a thumbnail, a title, a very short subtitle and a one-to-two-line intro. Clicking a card opens `href` in a new tab. To add a project: add one object here and one 1600x900 image to assets/ui-ux/. Do not lengthen the intros or add claims that are not here.",
+  "section": {
+    "id": "ui-ux-projects",
+    "heading": "Selected UI/UX projects"
+  },
+  "projects": [
+    {
+      "order": 1,
+      "slug": "pos-erp",
+      "name": "POS ERP",
+      "subtitle": "ERP · Web app · Founding designer",
+      "intro": "An ERP platform in the vein of Odoo, bringing point of sale, invoicing, expenses, inventory, suppliers and banking into one dashboard. I was a founding designer on the product.",
+      "href": "https://pos.techbytano.com/",
+      "image": {
+        "thumb": "/assets/ui-ux/pos-erp-thumb.jpg",
+        "alt": "POS ERP dashboard with workspace shortcuts, top-selling products and supplier charts",
+        "objectPosition": "center"
+      },
+      "_note": "Source screenshot was only 630px wide, so this thumbnail is soft. Replace assets/ui-ux/pos-erp-thumb.jpg with a 1600x900 version when available."
+    },
+    {
+      "order": 2,
+      "slug": "medichain",
+      "name": "MediChain",
+      "subtitle": "Healthcare · Web and mobile · Team project",
+      "intro": "A healthcare data management platform: a clinician dashboard for patient records, and a mobile app where people earn $MCT tokens for contributing data to research studies. I was the UI/UX designer on the team.",
+      "href": "https://www.behance.net/gallery/240670591/Health-Care-Data-Management-System-UIUX-MediChain",
+      "image": {
+        "thumb": "/assets/ui-ux/medichain-thumb.jpg",
+        "alt": "MediChain patient records dashboard on a laptop and a research studies screen on a phone",
+        "objectPosition": "center"
+      },
+      "_note": "Token mechanics ($MCT earned for contributing data) are unconfirmed by the owner. Keep the wording until corrected."
+    },
+    {
+      "order": 3,
+      "slug": "breeze",
+      "name": "Breeze",
+      "subtitle": "Automotive · Mobile app · Team project",
+      "intro": "A mobile app for booking car repairs and finding nearby mechanics. People choose car owner or mechanic mode when they sign up, and can switch later. I was the UI/UX designer on the team.",
+      "href": "https://www.behance.net/gallery/229810643/Breeze-The-Car-Mechanic-App",
+      "image": {
+        "thumb": "/assets/ui-ux/breeze-thumb.jpg",
+        "alt": "Breeze app mode-selection screen next to a mechanic working under a car bonnet",
+        "objectPosition": "center"
+      }
+    },
+    {
+      "order": 4,
+      "slug": "bizpilot",
+      "name": "BizPilot",
+      "subtitle": "SaaS · Web app · Founding designer",
+      "intro": "An AI-powered business management platform for SMEs and SMBs, bringing invoicing, CRM, accounting and analytics into one place. I was the founding UI/UX designer.",
+      "href": "https://www.bizpilot.com.ng/",
+      "image": {
+        "thumb": "/assets/ui-ux/bizpilot-thumb.jpg",
+        "alt": "BizPilot marketing site hero: AI-powered analytics and business management for SMEs and SMBs",
+        "objectPosition": "top"
+      }
+    },
+    {
+      "order": 5,
+      "slug": "artiza",
+      "name": "Artiza",
+      "subtitle": "Services marketplace · Mobile app",
+      "intro": "A mobile app for finding and booking local artisans, from home services and A/C repair to beauticians and maintenance. I designed the UI/UX.",
+      "href": "https://www.behance.net/gallery/240942799/Artiza-Artisans-App",
+      "image": {
+        "thumb": "/assets/ui-ux/artiza-thumb.jpg",
+        "alt": "Artiza app home screen on a phone beside the headline Redefining Local Artisan Services",
+        "objectPosition": "center"
+      },
+      "_note": "Owner's role and team size for Artiza are unconfirmed. 'I designed the UI/UX' is a placeholder."
+    }
+  ]
+}

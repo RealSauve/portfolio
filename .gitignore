@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.env
+.env*.local
+
+# Not for publishing: other designers' reference material and local build leftovers
+reference/
+install.log
+*.tsbuildinfo
