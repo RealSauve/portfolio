@@ -1,15 +1,32 @@
-# portfolio-hero
+# Owoidoho Ukoh — Portfolio
 
-Project folder for building an interactive "desktop OS" portfolio hero in opencode.
+An interactive "desktop OS" portfolio: draggable widgets, a dock, project folders, case studies, an AI "Ask me anything" section and a Calendly booking popup. Designed by Owoidoho and built with OpenCode and Claude.
+
+Built with Vite, React, TypeScript and Tailwind. Hosted on Vercel.
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+To try the "Ask me anything" section locally, copy `.env.example` to `.env.local` and add your Anthropic API key. Never commit `.env.local`.
+
+## Project layout
 
 ```
-AGENTS.md              instructions opencode reads automatically
-PROMPT.md              first prompt to paste
-docs/HERO-SPEC.md      full breakdown of the reference hero
-docs/ASSET-CHECKLIST.md what you need to supply
-content/               hero copy and project list (edit these)
-assets/                music, photo, icons, fonts go here
-reference/             the video and key stills
+api/            Vercel function behind "Ask me anything" (api/ask.ts)
+content/        All site copy and data (edit these to change the site)
+  case-studies/   Full case studies in Markdown
+public/assets/  Images, logos, music and photos served by the site
+src/            React app: components, sections, pages, styles
+docs/           Specs and the build prompts used to make the site
+AGENTS.md       Rules for AI coding agents working on this project
+TODO.md         Open items and missing assets
+vercel.json     Vercel settings (function files, page routing)
 ```
 
-Workflow: fill `content/*.json`, drop assets into `assets/`, open the folder in opencode, paste `PROMPT.md`.
+## Deploy
+
+Pushing to the `main` branch on GitHub redeploys the site on Vercel. In Vercel, set the `ANTHROPIC_API_KEY` environment variable for the AI section.
