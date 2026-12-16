@@ -2251,13 +2251,6 @@ html.booking-open { overflow: hidden; }
 }
 .m-swap:focus-visible { outline: 2px solid var(--blue-select); outline-offset: 4px; border-radius: 16px; }
 
-.m-hero__hint {
-  margin: -6px 0 14px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: #8A8A8A;
-}
-
 .m-dock {
   position: fixed;
   left: 0;

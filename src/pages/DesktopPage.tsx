@@ -509,7 +509,6 @@ export default function DesktopPage() {
 
           <section aria-labelledby="m-projects" className="m-hero__projects">
             <p id="m-projects" className="m-hero__label">Projects</p>
-            <p className="m-hero__hint">{hero.mobile.moveHint}</p>
             <SwapRow
               className="m-hero__folders"
               items={projects.map((project) => {
