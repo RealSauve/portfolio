@@ -129,5 +129,8 @@
     "openLabel": "Book a call",
     "loading": "Loading available times…",
     "tapHint": "Tap to book a call →"
+  },
+  "mobile": {
+    "moveHint": "Swipe sideways on the folders, calendar or photo to move them around"
   }
 }

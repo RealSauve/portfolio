@@ -26,6 +26,8 @@ export type AppIcon = {
 export type HeroContent = {
   /** Calendly booking page, opened in a popup from the dock and the calendar widget. */
   booking: { url: string; title: string; closeLabel: string; openLabel: string; loading: string; tapHint: string }
+  /** Phone-only copy. */
+  mobile: { moveHint: string }
   name: string
   monogram: string
   menuRole: string

@@ -15,6 +15,7 @@ import UiUxProjects from '../sections/UiUxProjects/UiUxProjects'
 import AskMe from '../sections/AskMe/AskMe'
 import Footer from '../components/Footer'
 import BookingModal from '../components/BookingModal'
+import MobileMovable from '../components/MobileMovable'
 import FitBox from '../components/FitBox'
 import { openBooking } from '../lib/booking'
 import { hero, heroToCaseStudySlug, projects } from '../lib/content'
@@ -470,6 +471,7 @@ export default function DesktopPage() {
           <Headline compact className="m-hero__headline" />
 
           <div className="m-hero__pair">
+            <MobileMovable focusable label="Calendar">
             <div className="m-hero__book">
               <div
                 className="m-hero__book-card"
@@ -486,21 +488,27 @@ export default function DesktopPage() {
                 {hero.booking.tapHint}
               </button>
             </div>
-            <FitBox width={225} height={225}>
-              <PhotoTile />
-            </FitBox>
+            </MobileMovable>
+            <MobileMovable focusable label="Photo">
+              <FitBox width={225} height={225}>
+                <PhotoTile />
+              </FitBox>
+            </MobileMovable>
           </div>
 
           <section aria-labelledby="m-projects" className="m-hero__projects">
             <p id="m-projects" className="m-hero__label">Projects</p>
+            <p className="m-hero__hint">{hero.mobile.moveHint}</p>
             <div className="m-hero__folders">
               {projects.map((project) => {
                 const mappedCaseStudy = heroToCaseStudySlug[project.slug]
                 const href = mappedCaseStudy ? `#case-study-${mappedCaseStudy}` : `/work/${project.slug}`
                 return (
+                  <MobileMovable key={project.slug}>
                   <a
-                    key={project.slug}
                     href={href}
+                    draggable={false}
+                    aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"
                     className="folder-link m-hero__folder"
                     onClick={(e) => {
                       if (scrollToCaseStudy(project.slug)) e.preventDefault()
@@ -511,6 +519,7 @@ export default function DesktopPage() {
                     </span>
                     <span className="m-hero__folder-name">{project.label}</span>
                   </a>
+                  </MobileMovable>
                 )
               })}
             </div>

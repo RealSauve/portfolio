@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import FolderTab from './FolderTab'
@@ -26,7 +27,10 @@ export default function StackFolder({ folder, index, eyebrowPrefix, comingSoonLa
     if (!el || !stack) return
     const stickyTop = Number.parseFloat(window.getComputedStyle(el).top) || 0
     const stackTop = stack.getBoundingClientRect().top + window.scrollY
-    const top = stackTop + index * el.offsetHeight - stickyTop
+    // Folders can differ in height (phones), so add up the ones before this one.
+    let before = 0
+    for (let i = 0; i < index; i++) before += (stack.children[i] as HTMLElement).offsetHeight
+    const top = stackTop + before - stickyTop
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' })
   }
@@ -38,7 +42,7 @@ export default function StackFolder({ folder, index, eyebrowPrefix, comingSoonLa
       ref={ref}
       id={`case-study-${folder.slug}`}
       className="cs-folder"
-      style={{ zIndex: 10 + index }}
+      style={{ zIndex: 10 + index, '--i': index } as React.CSSProperties}
       aria-label={`${folder.tab} project`}
     >
       <FolderTab label={folder.tab} onSelect={scrollToSelf} />
