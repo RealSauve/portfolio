@@ -131,6 +131,6 @@
     "tapHint": "Tap to book a call →"
   },
   "mobile": {
-    "moveHint": "Swipe sideways on the folders, calendar or photo to move them around"
+    "moveHint": "Drag a folder, the calendar or the photo sideways to swap places"
   }
 }
