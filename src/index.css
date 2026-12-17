@@ -1207,18 +1207,30 @@ a.initiatives__link:focus-visible {
 
 /* ---------------------------------------------------------------
    Selected UI/UX projects
+   Header: pill | two-line statement + faded intro | dotted CTA.
+   Row: hover a card and it widens (38% vs 31%), un-blurs, and
+   unfolds its title and a note card (grid-template-rows 0fr -> 1fr).
    --------------------------------------------------------------- */
-.uiux-section {
-  background: #FAFAFA;
+.uix-section {
+  --gap: 36px;
+  /* Same curve and duration the reference uses for every change. */
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --dur: 500ms;
+  position: relative;
+  overflow: hidden;
   padding: var(--section-pad-y) 0;
+  background: linear-gradient(180deg, #FAFAFA 0%, #ECEFF4 100%);
+  color: #111111;
 }
 
-.uiux-frame {
-  margin: 0 var(--section-inset);
-  padding: 0 var(--heading-inset);
+.uix-frame {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 calc(var(--section-inset) + var(--heading-inset));
 }
 
-.uiux-heading {
+/* Same heading as the other sections. */
+.uix-heading {
   margin: 0 0 var(--heading-gap);
   font-family: var(--font-headline);
   font-size: var(--heading-size);
@@ -1228,134 +1240,268 @@ a.initiatives__link:focus-visible {
   color: #111111;
 }
 
-.uiux-grid {
+/* ---------- carousel ---------- */
+.uix-carousel { margin-top: 0; }
+
+.uix-track {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 64px 32px;
-  align-items: start;
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap);
+  /* Each slot an inactive card takes up: 31% of the row plus its share of the gap. */
+  transform: translateX(calc(-1 * var(--uix-start, 0) * (31% + var(--gap) / 3)));
+  transition: transform var(--dur) var(--ease);
 }
 
-.uiux-card {
-  min-width: 0;
+.uix-slide {
+  flex: 0 0 auto;
+  width: calc(31% - var(--gap) * 2 / 3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: width var(--dur) var(--ease);
 }
 
-.uiux-card__link {
+.uix-slide[data-active] { width: calc(38% - var(--gap) * 2 / 3); }
+
+.uix-slide__inner {
   display: block;
+  width: 100%;
   color: inherit;
   text-decoration: none;
-  outline-offset: 6px;
-  border-radius: 0;
+  border-radius: 32px;
+  transition: opacity var(--dur) var(--ease), filter var(--dur) var(--ease);
 }
 
-.uiux-card__link:focus-visible {
-  outline: 3px dashed #4C9AF2;
-  outline-offset: 6px;
+.uix-slide:not([data-active]) .uix-slide__inner {
+  opacity: 0.6;
+  filter: blur(10px);
+  cursor: pointer;
 }
 
-.uiux-card__thumb {
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
+.uix-card,
+.uix-note {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.6));
+  border-radius: 32px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 24px 48px -32px rgba(17, 24, 39, 0.25);
+}
+
+.uix-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+}
+
+/* ---------- mockup tile ---------- */
+.uix-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
   overflow: hidden;
-  background: #ddd;
+  isolation: isolate;
+  background: #E4E6EA;
 }
 
-.uiux-card__thumb img {
+.uix-slide__inner:focus-visible {
+  outline: 3px dashed #4C9AF2;
+  outline-offset: 4px;
+}
+
+/* Full-bleed photo mockup. Static on purpose: only the card itself moves, like the reference.
+   object-fit: cover crops to the square and keeps the photo's proportions. */
+.uix-media__img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1);
-  transition: transform 500ms cubic-bezier(.22, .61, .36, 1);
-  will-change: transform;
 }
 
-.uiux-card__link:hover .uiux-card__thumb img,
-.uiux-card__link:focus-visible .uiux-card__thumb img {
-  transform: scale(1.08);
-}
-
-.uiux-card__titleRow {
-  display: flex;
+/* Floating dot + label tags */
+.uix-chip {
+  position: absolute;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 16px 0 8px;
+  gap: 10px;
+  transform: translate(-7px, -7px);
+  pointer-events: none;
 }
 
-.uiux-card__title {
-  margin: 0;
-  font-family: "Bricolage Grotesque", var(--font-headline), ui-sans-serif, sans-serif;
-  font-optical-sizing: auto;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: #141414;
-}
-
-.uiux-card__arrow {
-  color: #4C9AF2;
-  font-size: 18px;
-  line-height: 1;
-  display: inline-block;
-  transition: transform 200ms ease;
+.uix-chip__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
   flex-shrink: 0;
 }
 
-.uiux-card__link:hover .uiux-card__arrow,
-.uiux-card__link:focus-visible .uiux-card__arrow {
-  transform: translate(3px, -3px);
-}
-
-.uiux-card__tag {
-  margin: 0 0 8px;
-  font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
-  font-size: 11px;
-  line-height: 1.4;
+.uix-chip__text {
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #666b73;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
 }
 
-.uiux-card__intro {
-  margin: 0;
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
-  color: #4b5058;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+.uix-chip[data-tone='dark'] .uix-chip__text {
+  color: rgba(17, 17, 17, 0.75);
+  text-shadow: none;
+}
+
+/* ---------- unfolding text ---------- */
+.uix-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur) var(--ease);
+}
+
+.uix-slide[data-active] .uix-collapse { grid-template-rows: 1fr; }
+
+.uix-collapse__inner {
+  display: block;
+  min-height: 0;
   overflow: hidden;
 }
 
-@media (max-width: 999px) {
-  .uiux-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.uix-title {
+  display: block;
+  margin: 0;
+  padding: 24px 16px 12px;
+  font-family: var(--font-headline);
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #111111;
 }
 
-@media (max-width: 639px) {
-  .uiux-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+.uix-note {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 28px;
+}
+
+.uix-note__label {
+  display: block;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.7);
+}
+
+.uix-note__body {
+  display: block;
+  margin: 0;
+  min-height: calc(3 * 1.5em); /* every expanded card the same height */
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(17, 17, 17, 0.7);
+}
+
+/* ---------- controls ---------- */
+.uix-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.uix-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  transition: background-color 250ms ease, opacity 250ms ease;
+}
+
+.uix-arrow:hover:not(:disabled) { background: #F0F1F4; }
+.uix-arrow:disabled { opacity: 0.4; cursor: default; }
+
+.uix-arrow:focus-visible {
+  outline: 3px dashed #4C9AF2;
+  outline-offset: 3px;
+}
+
+.uix-arrow svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.uix-count {
+  margin-left: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #5f5f5f;
+}
+
+/* ---------- tablet and mobile: swipeable snap row ---------- */
+@media (max-width: 1023px) {
+  .uix-section { --gap: 16px; }
+
+  /* Thumb-drag row (see useSwipeTrack): the hook sets the transform inline.
+     Spans the full screen width so neighbouring cards peek in at the edges. */
+  .uix-track {
+    --bleed: calc(var(--section-inset) + var(--heading-inset));
+    transform: none;
+    margin: 0 calc(-1 * var(--bleed));
+    padding: 0 var(--bleed);
+    touch-action: pan-y; /* horizontal swipes drive the row, vertical ones scroll the page */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    cursor: grab;
   }
+
+  .uix-track.is-dragging { cursor: grabbing; }
+
+  .uix-slide__inner,
+  .uix-media__img { -webkit-user-drag: none; }
+
+  /* Same sizing as the reference on phones: max(288px, 75%) with a 16px gap. */
+  .uix-slide,
+  .uix-slide[data-active] {
+    width: max(288px, 75%);
+  }
+
+  .uix-card, .uix-note { border-radius: 24px; }
+  .uix-card { padding: 8px; }
+  .uix-media { border-radius: 16px; }
+  .uix-title { padding: 16px 12px 8px; font-size: 22px; }
+  .uix-chip__text { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .uiux-card__thumb img,
-  .uiux-card__arrow {
+  .uix-track,
+  .uix-slide,
+  .uix-slide__inner,
+  .uix-collapse {
     transition: none !important;
-  }
-
-  .uiux-card__link:hover .uiux-card__thumb img,
-  .uiux-card__link:focus-visible .uiux-card__thumb img,
-  .uiux-card__link:hover .uiux-card__arrow,
-  .uiux-card__link:focus-visible .uiux-card__arrow {
-    transform: none !important;
   }
 }
 

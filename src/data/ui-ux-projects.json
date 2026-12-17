@@ -1,5 +1,5 @@
 {
-  "_readme": "Data for the 'Selected UI/UX projects' section. Each project is a thumbnail, a title, a very short subtitle and a one-to-two-line intro. Clicking a card opens `href` in a new tab. To add a project: add one object here and one 1600x900 image to assets/ui-ux/. Do not lengthen the intros or add claims that are not here.",
+  "_readme": "Data for the 'Selected UI/UX projects' section. Each card is a square photo mockup (full-bleed, cropped with object-fit: cover, never stretched) with two dot + label tags on it, then the app name, the owner's role and one sentence on what the app does (keep it under ~130 characters). Clicking the active card opens `href`. Tag x/y are % of the square; `tone` is the tag text colour: 'light' on dark parts of the photo, 'dark' on light parts. Mockup files: public/assets/ui-ux/<slug>-mockup.jpg, made from the originals in ui-ux-projects-brief/assets/ui-ux.",
   "section": {
     "id": "ui-ux-projects",
     "heading": "Selected UI/UX projects"
@@ -9,40 +9,86 @@
       "order": 1,
       "slug": "pos-erp",
       "name": "POS ERP",
-      "subtitle": "ERP · Web app · Founding designer",
-      "intro": "An ERP platform in the vein of Odoo, bringing point of sale, invoicing, expenses, inventory, suppliers and banking into one dashboard. I was a founding designer on the product.",
+      "role": "Founding designer",
+      "body": "An ERP that brings point of sale, invoicing, expenses, inventory, suppliers and banking into one dashboard.",
       "href": "https://pos.techbytano.com/",
+      "chips": [
+        {
+          "text": "ERP",
+          "x": 62,
+          "y": 9,
+          "dot": "#9FC2FF",
+          "tone": "light"
+        },
+        {
+          "text": "Web app",
+          "x": 70,
+          "y": 90,
+          "dot": "#FFC872",
+          "tone": "light"
+        }
+      ],
       "image": {
-        "thumb": "/assets/ui-ux/pos-erp-thumb.jpg",
-        "alt": "POS ERP dashboard with workspace shortcuts, top-selling products and supplier charts",
-        "objectPosition": "center"
-      },
-      "_note": "Source screenshot was only 630px wide, so this thumbnail is soft. Replace assets/ui-ux/pos-erp-thumb.jpg with a 1600x900 version when available."
+        "src": "/assets/ui-ux/pos-erp-mockup.jpg",
+        "alt": "POS ERP dashboard on a laptop resting on a grey sofa, a hand on the keyboard",
+        "objectPosition": "center 40%"
+      }
     },
     {
       "order": 2,
       "slug": "medichain",
       "name": "MediChain",
-      "subtitle": "Healthcare · Web and mobile · Team project",
-      "intro": "A healthcare data management platform: a clinician dashboard for patient records, and a mobile app where people earn $MCT tokens for contributing data to research studies. I was the UI/UX designer on the team.",
+      "role": "UI/UX designer",
+      "body": "A healthcare data platform: a clinician dashboard for patient records, and an app where people earn $MCT for sharing research data.",
       "href": "https://www.behance.net/gallery/240670591/Health-Care-Data-Management-System-UIUX-MediChain",
+      "chips": [
+        {
+          "text": "Healthcare",
+          "x": 8,
+          "y": 9,
+          "dot": "#EBAB66",
+          "tone": "dark"
+        },
+        {
+          "text": "Web + mobile",
+          "x": 8,
+          "y": 92,
+          "dot": "#5B8DEF",
+          "tone": "dark"
+        }
+      ],
       "image": {
-        "thumb": "/assets/ui-ux/medichain-thumb.jpg",
-        "alt": "MediChain patient records dashboard on a laptop and a research studies screen on a phone",
+        "src": "/assets/ui-ux/medichain-mockup.jpg",
+        "alt": "MediChain patient records dashboard on a laptop balanced on a rock",
         "objectPosition": "center"
-      },
-      "_note": "Token mechanics ($MCT earned for contributing data) are unconfirmed by the owner. Keep the wording until corrected."
+      }
     },
     {
       "order": 3,
       "slug": "breeze",
       "name": "Breeze",
-      "subtitle": "Automotive · Mobile app · Team project",
-      "intro": "A mobile app for booking car repairs and finding nearby mechanics. People choose car owner or mechanic mode when they sign up, and can switch later. I was the UI/UX designer on the team.",
+      "role": "UI/UX designer",
+      "body": "A mobile app for booking car repairs and finding nearby mechanics, with separate car owner and mechanic modes.",
       "href": "https://www.behance.net/gallery/229810643/Breeze-The-Car-Mechanic-App",
+      "chips": [
+        {
+          "text": "Automotive",
+          "x": 8,
+          "y": 9,
+          "dot": "#B79BFF",
+          "tone": "light"
+        },
+        {
+          "text": "Mobile app",
+          "x": 66,
+          "y": 9,
+          "dot": "#D3E0F5",
+          "tone": "light"
+        }
+      ],
       "image": {
-        "thumb": "/assets/ui-ux/breeze-thumb.jpg",
-        "alt": "Breeze app mode-selection screen next to a mechanic working under a car bonnet",
+        "src": "/assets/ui-ux/breeze-mockup.jpg",
+        "alt": "Breeze mode-selection screen on a phone held in a hand: mechanic or car owner",
         "objectPosition": "center"
       }
     },
@@ -50,28 +96,59 @@
       "order": 4,
       "slug": "bizpilot",
       "name": "BizPilot",
-      "subtitle": "SaaS · Web app · Founding designer",
-      "intro": "An AI-powered business management platform for SMEs and SMBs, bringing invoicing, CRM, accounting and analytics into one place. I was the founding UI/UX designer.",
+      "role": "Founding UI/UX designer",
+      "body": "An AI-powered business platform for SMEs that brings invoicing, CRM, accounting and analytics into one place.",
       "href": "https://www.bizpilot.com.ng/",
+      "chips": [
+        {
+          "text": "SaaS",
+          "x": 42,
+          "y": 92,
+          "dot": "#3A63D8",
+          "tone": "dark"
+        },
+        {
+          "text": "AI-powered",
+          "x": 66,
+          "y": 9,
+          "dot": "#EBAB66",
+          "tone": "dark"
+        }
+      ],
       "image": {
-        "thumb": "/assets/ui-ux/bizpilot-thumb.jpg",
-        "alt": "BizPilot marketing site hero: AI-powered analytics and business management for SMEs and SMBs",
-        "objectPosition": "top"
+        "src": "/assets/ui-ux/bizpilot-mockup.jpg",
+        "alt": "BizPilot website and dashboard on a laptop sitting on a clear acrylic chair",
+        "objectPosition": "center"
       }
     },
     {
       "order": 5,
       "slug": "artiza",
       "name": "Artiza",
-      "subtitle": "Services marketplace · Mobile app",
-      "intro": "A mobile app for finding and booking local artisans, from home services and A/C repair to beauticians and maintenance. I designed the UI/UX.",
+      "role": "UI/UX designer",
+      "body": "A mobile app for finding and booking local artisans, from home services and A/C repair to beauticians.",
       "href": "https://www.behance.net/gallery/240942799/Artiza-Artisans-App",
+      "chips": [
+        {
+          "text": "Marketplace",
+          "x": 8,
+          "y": 9,
+          "dot": "#FFC064",
+          "tone": "light"
+        },
+        {
+          "text": "Mobile app",
+          "x": 66,
+          "y": 92,
+          "dot": "#D3F5E4",
+          "tone": "light"
+        }
+      ],
       "image": {
-        "thumb": "/assets/ui-ux/artiza-thumb.jpg",
-        "alt": "Artiza app home screen on a phone beside the headline Redefining Local Artisan Services",
+        "src": "/assets/ui-ux/artiza-mockup.jpg",
+        "alt": "Artiza home screen on a phone lying on a green slatted bench",
         "objectPosition": "center"
-      },
-      "_note": "Owner's role and team size for Artiza are unconfirmed. 'I designed the UI/UX' is a placeholder."
+      }
     }
   ]
 }
