@@ -1,5 +1,5 @@
 {
-  "_readme": "Data for the 'Selected UI/UX projects' section. Each card is a square photo mockup (full-bleed, cropped with object-fit: cover, never stretched) with two dot + label tags on it, then the app name, the owner's role and one sentence on what the app does (keep it under ~130 characters). Clicking the active card opens `href`. Tag x/y are % of the square; `tone` is the tag text colour: 'light' on dark parts of the photo, 'dark' on light parts. Mockup files: public/assets/ui-ux/<slug>-mockup.jpg, made from the originals in ui-ux-projects-brief/assets/ui-ux.",
+  "_readme": "Data for the 'Selected UI/UX projects' section. Each card is a square photo mockup (full-bleed, cropped with object-fit: cover, never stretched) with two dot + label tags on it, then the app name, the owner's role and one sentence on what the app does (keep it under ~130 characters). Clicking the active card opens `href`. The two tags sit on one row across the top of the photo (first left, second right, same inset on every card); `tone` is the tag text colour: 'light' on dark parts of the photo, 'dark' on light parts. Mockup files: public/assets/ui-ux/<slug>-mockup.jpg, made from the originals in ui-ux-projects-brief/assets/ui-ux.",
   "section": {
     "id": "ui-ux-projects",
     "heading": "Selected UI/UX projects"
@@ -15,15 +15,11 @@
       "chips": [
         {
           "text": "ERP",
-          "x": 62,
-          "y": 9,
           "dot": "#9FC2FF",
           "tone": "light"
         },
         {
           "text": "Web app",
-          "x": 70,
-          "y": 90,
           "dot": "#FFC872",
           "tone": "light"
         }
@@ -44,15 +40,11 @@
       "chips": [
         {
           "text": "Healthcare",
-          "x": 8,
-          "y": 9,
           "dot": "#EBAB66",
           "tone": "dark"
         },
         {
           "text": "Web + mobile",
-          "x": 8,
-          "y": 92,
           "dot": "#5B8DEF",
           "tone": "dark"
         }
@@ -73,15 +65,11 @@
       "chips": [
         {
           "text": "Automotive",
-          "x": 8,
-          "y": 9,
           "dot": "#B79BFF",
           "tone": "light"
         },
         {
           "text": "Mobile app",
-          "x": 66,
-          "y": 9,
           "dot": "#D3E0F5",
           "tone": "light"
         }
@@ -102,15 +90,11 @@
       "chips": [
         {
           "text": "SaaS",
-          "x": 42,
-          "y": 92,
           "dot": "#3A63D8",
           "tone": "dark"
         },
         {
           "text": "AI-powered",
-          "x": 66,
-          "y": 9,
           "dot": "#EBAB66",
           "tone": "dark"
         }
@@ -131,15 +115,11 @@
       "chips": [
         {
           "text": "Marketplace",
-          "x": 8,
-          "y": 9,
           "dot": "#FFC064",
           "tone": "light"
         },
         {
           "text": "Mobile app",
-          "x": 66,
-          "y": 92,
           "dot": "#D3F5E4",
           "tone": "light"
         }

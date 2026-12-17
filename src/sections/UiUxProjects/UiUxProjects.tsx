@@ -10,7 +10,7 @@ export type UiUxProject = {
   role: string
   body: string
   href: string
-  chips: { text: string; x: number; y: number; dot: string; tone: 'light' | 'dark' }[]
+  chips: { text: string; dot: string; tone: 'light' | 'dark' }[]
   image: {
     src: string
     alt: string

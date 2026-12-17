@@ -1323,19 +1323,41 @@ a.initiatives__link:focus-visible {
   object-fit: cover;
 }
 
-/* Floating dot + label tags */
-.uix-chip {
+/* Soft fade along the bottom edge behind white tags, so they stay readable on lighter photos. */
+.uix-media[data-chip-tone='light']::after {
+  content: '';
   position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transform: translate(-7px, -7px);
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.32) 100%);
   pointer-events: none;
 }
 
+/* Dot + label tags: one row along the bottom of every photo, first tag on the left edge,
+   second on the right, both at the same inset, so every card reads the same way. */
+.uix-chips {
+  --chip-inset: 22px;
+  position: absolute;
+  bottom: var(--chip-inset);
+  left: var(--chip-inset);
+  right: var(--chip-inset);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.uix-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .uix-chip__dot {
-  width: 14px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -1494,6 +1516,7 @@ a.initiatives__link:focus-visible {
   .uix-media { border-radius: 16px; }
   .uix-title { padding: 16px 12px 8px; font-size: 22px; }
   .uix-chip__text { font-size: 11px; }
+  .uix-chips { --chip-inset: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

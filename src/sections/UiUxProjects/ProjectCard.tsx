@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import type { UiUxProject } from './UiUxProjects'
 
 type Props = {
@@ -39,7 +38,7 @@ export default function ProjectCard({ project, index, active, onActivate }: Prop
         }}
       >
         <span className="uix-card">
-          <span className="uix-media">
+          <span className="uix-media" data-chip-tone={chips[0]?.tone}>
             {/* Full-bleed photo, cropped to the square with object-fit: cover (never stretched). */}
             <img
               className="uix-media__img"
@@ -51,17 +50,15 @@ export default function ProjectCard({ project, index, active, onActivate }: Prop
               style={{ objectPosition: image.objectPosition || 'center' }}
             />
 
-            {chips.map((chip) => (
-              <span
-                key={chip.text}
-                className="uix-chip"
-                data-tone={chip.tone}
-                style={{ left: `${chip.x}%`, top: `${chip.y}%` } as CSSProperties}
-              >
-                <span className="uix-chip__dot" style={{ background: chip.dot }} />
-                <span className="uix-chip__text">{chip.text}</span>
-              </span>
-            ))}
+            {/* One row across the top: first tag left, second right, same inset on every card. */}
+            <span className="uix-chips">
+              {chips.map((chip) => (
+                <span key={chip.text} className="uix-chip" data-tone={chip.tone}>
+                  <span className="uix-chip__dot" style={{ background: chip.dot }} />
+                  <span className="uix-chip__text">{chip.text}</span>
+                </span>
+              ))}
+            </span>
           </span>
 
           <span className="uix-collapse" aria-hidden="true">
